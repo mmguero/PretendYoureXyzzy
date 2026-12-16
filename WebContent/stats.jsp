@@ -27,12 +27,12 @@ most useful graph if it is only updated every 15 minutes, but it is still nice t
 
 @author Andy Janata (ajanata@socialgamer.net)
 --%>
-<%@ page language="java" contentType="text/plain; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ page import="java.util.Properties" %>
+<%@ page contentType="text/plain; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="com.google.inject.Injector" %>
+<%@ page import="net.socialgamer.cah.StartupUtils" %>
 <%@ page import="net.socialgamer.cah.data.ConnectedUsers" %>
 <%@ page import="net.socialgamer.cah.data.GameManager" %>
-<%@ page import="net.socialgamer.cah.StartupUtils" %>
+<%@ page import="java.util.Properties" %>
 <%
 ServletContext servletContext = pageContext.getServletContext();
 Injector injector = (Injector) servletContext.getAttribute(StartupUtils.INJECTOR);
@@ -53,4 +53,5 @@ out.println("METRICS_GAME_ENABLED " + props.get("pyx.metrics.game.enabled"));
 out.println("METRICS_ROUND_ENABLED " + props.get("pyx.metrics.round.enabled"));
 out.println("METRICS_SESSION_ENABLED " + props.get("pyx.metrics.session.enabled"));
 out.println("METRICS_USER_ENABLED " + props.get("pyx.metrics.user.enabled"));
+out.println("CUSTOM_DECKS_ENABLED " + props.get("pyx.server.custom_decks_enabled"));
 %>
